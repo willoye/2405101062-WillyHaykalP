@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kalkulator Sederhana</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #e9eef2; }
+    .kotak { max-width: 340px; margin: 40px auto; padding: 24px; background: #fff; border-radius: 8px; }
+    h2 { margin-top: 0; text-align: center; }
+    label { display: block; margin-top: 12px; }
+    input { width: 100%; padding: 8px; margin-top: 4px; box-sizing: border-box; }
+    button { padding: 10px; margin-top: 14px; cursor: pointer; background: #2f3e4c; color: #fff; border: 0; border-radius: 4px; }
+    button:hover { background: #3f7cac; }
+    .penuh { width: 100%; }
+    .operator { display: flex; gap: 8px; }
+    .operator button { flex: 1; font-size: 18px; }
+    .kaki { font-size: 12px; color: #666; text-align: center; margin-bottom: 0; }
+  </style>
+</head>
+<body>
+  <div class="kotak">
+    <h2>Kalkulator Sederhana</h2>
+    <label for="bil1">Bil 1</label>
+    <input type="text" id="bil1">
+
+    <label for="bil2">Bil 2</label>
+    <input type="text" id="bil2">
+
+    <div class="operator">
+      <button onclick="hitung('+')">+</button>
+      <button onclick="hitung('-')">-</button>
+      <button onclick="hitung('*')">x</button>
+      <button onclick="hitung('/')">/</button>
+    </div>
+
+    <label for="hasil">Hasil</label>
+    <input type="text" id="hasil" readonly>
+    <p class="kaki">
+      <script>
+        document.write("Dimodifikasi terakhir pada " + document.lastModified);
+      </script>
+    </p>
+  </div>
+
+  <script>
+    function hitung(operator) {
+      var teks1 = document.getElementById("bil1").value.trim();
+      var teks2 = document.getElementById("bil2").value.trim();
+      var a = Number(teks1);
+      var b = Number(teks2);
+      var kolomHasil = document.getElementById("hasil");
+      var hasil;
+
+      if (teks1 === "" || teks2 === "" || isNaN(a) || isNaN(b)) {
+        alert("Isi Bil 1 dan Bil 2 dengan angka (desimal pakai titik)");
+        kolomHasil.value = "";
+        return;
+      }
+
+      switch (operator) {
+        case "+": hasil = a + b; break;
+        case "-": hasil = a - b; break;
+        case "*": hasil = a * b; break;
+        case "/":
+          if (b === 0) {
+            kolomHasil.value = "Tidak bisa dibagi 0";
+            return;
+          }
+          hasil = a / b;
+          break;
+      }
+
+      // membulatkan agar 0.1 + 0.2 tampil 0.3
+      kolomHasil.value = Number(hasil.toPrecision(12));
+    }
+  </script>
+</body>
+</html>
